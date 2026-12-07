@@ -691,7 +691,11 @@
       <p>In der Mitgliederliste rechts neben jedem Mitglied das Dropdown-Menü nutzen, um die Rolle zu ändern. Änderungen werden sofort wirksam.</p>
 
       <h3>Mitglied entfernen</h3>
-      <p>Über das Papierkorb-Symbol kann das App-Profil eines Mitglieds gelöscht werden. Hinweis: Der Firebase-Anmelde-Account bleibt technisch bestehen; das Mitglied hat aber keinen Zugriff mehr auf die App-Inhalte.</p>
+      <p>Über das Papierkorb-Symbol wird ein Mitglied entfernt. Die App löscht dabei das Profil, trägt das Mitglied aus allen Projekt-Channels aus und löscht sein Push-Abo, damit das Gerät keine Benachrichtigungen mehr erhält.</p>
+      <div class="box box-warn">
+        <strong>Wichtig – Anmeldung zusätzlich sperren:</strong> Das Anmelde-Konto selbst kann die App nicht sperren. Ohne diesen Schritt könnte sich die Person weiter anmelden und die Channels „Vorstand + Gäste“ sowie ihre Direktnachrichten lesen. Deshalb danach in der <strong>Firebase-Konsole</strong> (Konto <code>vorstand.htv@gmail.com</code>, Projekt <em>Htv-vorstands-app</em> → Authentication → Nutzer) beim Mitglied über das Drei-Punkte-Menü <strong>„Konto deaktivieren“</strong> wählen. Ein deaktiviertes Konto lässt sich bei Bedarf wieder freischalten.
+      </div>
+      <p>Zugänge außerhalb der App (Google-Drive-Freigaben, eBuSy, Vertrags-App) müssen gesondert entzogen werden.</p>
 
       <h3>Online-Status</h3>
       <p>Ein grüner Punkt neben dem Avatar zeigt an, dass das Mitglied innerhalb der letzten 5 Minuten aktiv war.</p>
@@ -886,7 +890,13 @@
     <!-- Versionshistorie -->
     <section id="versionen">
       <h2>🕒 Versionshistorie</h2>
-      <p>Die aktuell genutzte Version steht im Kopf der App (z. B. „v1.3 · 26.07.2026"). Stimmt sie nicht mit der neuesten Version überein, hilft es, die App einmal vollständig zu schließen und neu zu öffnen.</p>
+      <p>Die aktuell genutzte Version steht im Kopf der App (z. B. „v1.4 · 07.12.2026"). Stimmt sie nicht mit der neuesten Version überein, hilft es, die App einmal vollständig zu schließen und neu zu öffnen.</p>
+
+      <h3>Version 1.4 – 7. Dezember 2026</h3>
+      <ul>
+        <li><strong>Mitglieder vollständig entfernen</strong> – beim Entfernen werden ausscheidende Mitglieder jetzt auch aus allen Projekt-Channels ausgetragen und ihr Gerät erhält keine Benachrichtigungen mehr. Die App erinnert daran, zusätzlich das Anmelde-Konto in Firebase zu deaktivieren.</li>
+        <li><strong>Sicherheit</strong> – die eigene Rolle kann nicht mehr selbst geändert werden; Rollen vergeben ausschließlich Admins.</li>
+      </ul>
 
       <h3>Version 1.3 – 26. Juli 2026</h3>
       <ul>
@@ -926,7 +936,7 @@
     </div>
 
     <div class="footer">
-      <p>Vorstands-App – Helmstedter Tennis-Verein e.V. · Stand: Juli 2026 (Version 1.3) · Bei Fragen wende dich an den App-Administrator.</p>
+      <p>Vorstands-App – Helmstedter Tennis-Verein e.V. · Stand: Dezember 2026 (Version 1.4) · Bei Fragen wende dich an den App-Administrator.</p>
     </div>
 
   </main>

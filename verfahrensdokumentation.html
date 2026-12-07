@@ -869,6 +869,16 @@
       <h2>🕒 Versionshistorie der Vorstands-App</h2>
       <p>Die eingesetzte Version steht im Kopf der App und wird in <code>src/components/Layout/AppShell.tsx</code> gepflegt (<code>APP_VERSION</code>). Sie sollte bei jeder Veröffentlichung erhöht werden – nur so lässt sich am Gerät erkennen, ob der neue Stand tatsächlich geladen wurde.</p>
 
+      <h3>Version 1.4 – 7. Dezember 2026</h3>
+      <table>
+        <thead><tr><th>Änderung</th><th>Technischer Hintergrund</th></tr></thead>
+        <tbody>
+          <tr><td>Rollenschutz</td><td>Firestore-Regel <code>users/{uid}</code>: Nutzer dürfen im eigenen Profil nur noch <code>displayName</code>, <code>email</code>, <code>lastSeen</code> und <code>hasLoggedIn</code> ändern. Zuvor war das Feld <code>role</code> ungeschützt – jeder Nutzer hätte sich selbst zum Admin machen können.</td></tr>
+          <tr><td>Mitglied entfernen räumt auf</td><td><code>AdminPage.removeUser</code>: entfernt die UID per <code>arrayRemove</code> aus <code>members</code> aller Channels und löscht das Push-Abo über den Worker-Endpunkt <code>/unsubscribe</code> (<code>removePushSubscriptionOf</code>). Damit der Admin alle Channel-Dokumente abfragen kann, erlaubt die Regel für <code>channels/{id}</code> Admins das Lesen; Nachrichten in fremden Projekt-Channels bleiben gesperrt.</td></tr>
+          <tr><td>Anmelde-Konto sperren</td><td>Ohne Cloud Functions (Spark-Tarif) kann der Client fremde Firebase-Auth-Konten nicht löschen oder deaktivieren. Dies erfolgt manuell in der Firebase-Konsole (Konto <code>vorstand.htv@gmail.com</code>) über „Konto deaktivieren“; die App weist nach dem Entfernen darauf hin.</td></tr>
+        </tbody>
+      </table>
+
       <h3>Version 1.3 – 26. Juli 2026</h3>
       <table>
         <thead><tr><th>Änderung</th><th>Technischer Hintergrund</th></tr></thead>
